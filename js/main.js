@@ -39,6 +39,11 @@
                 $('.navbar-nav .active').removeClass('active');
                 $(this).closest('a').addClass('active');
             }
+
+            // Auto close mobile navbar on click
+            if ($('.navbar-collapse').hasClass('show')) {
+                $('.navbar-collapse').collapse('hide');
+            }
         }
     });
     
@@ -122,31 +127,12 @@
     });
 
     
-    // Dynamic navbar color based on section in view
+    // Ensure brand and links keep contrast on scroll
     window.addEventListener('scroll', function() {
         const navbar = document.querySelector('.navbar');
-        const navLinks = document.querySelectorAll('.navbar .nav-link');
-        const sections = [
-            {id: 'home', text: '#fff'},
-            {id: 'about', text: '#fff'},
-            {id: 'skill', text: '#fff'},
-            {id: 'service', text: '#fff'},
-            {id: 'project', text: '#fff'},
-            {id: 'team', text: '#fff'},
-            {id: 'testimonial', text: '#fff'},
-            {id: 'contact', text: '#fff'}
-        ];
-        let current = sections[0];
-        for (const section of sections) {
-            const el = document.getElementById(section.id);
-            if (el && window.scrollY + 80 >= el.offsetTop) {
-                current = section;
-            }
+        if (navbar) {
+            navbar.style.background = '#000';
         }
-        navbar.style.background = '#000';
-        navLinks.forEach(link => link.style.color = current.text);
-        const brand = document.querySelector('.navbar .navbar-brand h1');
-        if (brand) brand.style.color = current.text;
     });
 
 })(jQuery);
